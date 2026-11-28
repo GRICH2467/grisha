@@ -29,7 +29,9 @@
 <script src="game.js"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  let _swR = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!_swR) { _swR = true; location.reload(); } });
+  navigator.serviceWorker.register('./sw.js').then((reg) => { try { reg.update(); } catch (e) {} }).catch(() => {});
 }
 </script>
 </body>
