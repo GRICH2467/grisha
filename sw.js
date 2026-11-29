@@ -1,5 +1,5 @@
-const CACHE = 'grisha-school-v28';
-const ASSETS = ['./', './index.html', './manifest.webmanifest?v=21', './icon-192.png?v=21', './icon-512.png?v=21'];
+const CACHE = 'grisha-school-v38';
+const ASSETS = ['./', './index.html', './manifest.webmanifest?v=31', './icon-192.png?v=31', './icon-512.png?v=31'];
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE).then(c =>
