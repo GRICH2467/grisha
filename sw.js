@@ -1,5 +1,5 @@
-const CACHE = 'grisha-school-v134';
-const ASSETS = ['./', './index.html', './manifest.webmanifest?v=31', './icon-192.png?v=31', './icon-512.png?v=31'];
+const CACHE = 'grisha-school-v232';
+const ASSETS = ['./', './index.html', './manifest.webmanifest?v=86', './icon-192.png?v=86', './icon-512.png?v=86'];
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE).then(c =>
@@ -14,6 +14,18 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;
+  if (e.request.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('index.html')) {
+    e.respondWith(
+      fetch(e.request, { cache: 'no-store' }).then(r => {
+        if (r && r.ok) {
+          const cl = r.clone();
+          caches.open(CACHE).then(c => c.put(e.request, cl)).catch(() => {});
+        }
+        return r;
+      }).catch(() => caches.match(e.request))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(cached => {
       const net = fetch(e.request).then(r => {
