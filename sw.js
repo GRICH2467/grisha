@@ -1,4 +1,4 @@
-const CACHE = 'grisha-school-v332';
+const CACHE = 'grisha-school-v366';
 const ASSETS = ['./', './index.html', './manifest.webmanifest?v=86', './icon-192.png?v=86', './icon-512.png?v=86'];
 self.addEventListener('install', e => {
   e.waitUntil(
